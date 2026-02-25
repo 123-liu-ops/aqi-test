@@ -12,8 +12,8 @@ void ADC1_Init(void)
     // ADC预分频（F1C8T6主频72MHz，分频6→12MHz，符合ADC时钟要求）
     RCC_ADCCLKConfig(RCC_PCLK2_Div6);
 
-    // 配置PA1为模拟输入（F1C8T6 GPIOA1无复用冲突）
-    GPIO_InitStruct.GPIO_Pin = GPIO_Pin_1;
+    // 配置PA1（MQ-7/ADC_CH1）和PA2（MQ-135/ADC_CH2）为模拟输入
+    GPIO_InitStruct.GPIO_Pin = GPIO_Pin_1 | GPIO_Pin_2;
     GPIO_InitStruct.GPIO_Mode = GPIO_Mode_AIN; // 纯模拟输入，无上下拉
     GPIO_Init(GPIOA, &GPIO_InitStruct);
 
